@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SocietyBuilder AI · Trend Radar</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="{{ url_for('static', filename='js/main.js') }}" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/echarts@5/dist/echarts.min.js" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/echarts-gl@2/dist/echarts-gl.min.js" defer></script>
+    <script src="{{ url_for('static', filename='js/trends.js') }}" defer></script>
+</head>
+<body class="analytics-page">
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-brand">
+                <i class="fas fa-robot"></i>
+                <span>Society Builder AI</span>
+                <span class="rag-badge">Trend Radar</span>
+            </div>
+            <div class="nav-menu">
+                <a href="{{ url_for('index') }}" class="nav-link"><i class="fas fa-home"></i> Home</a>
+                <a href="{{ url_for('sentiment') }}" class="nav-link"><i class="fas fa-heartbeat"></i> Sentiment</a>
+                <a href="{{ url_for('trends') }}" class="nav-link active"><i class="fas fa-wave-square"></i> Trends</a>
+                <a href="{{ url_for('index') }}#persona" class="nav-link"><i class="fas fa-comments"></i> Chat</a>
+            </div>
+            <button class="theme-toggle" onclick="toggleTheme()">
+                <i class="fas fa-moon"></i>
+            </button>
+        </div>
+    </nav>
+
+    <header class="analytics-hero">
+        <div class="container">
+            <h1>📡 Founder Trend Radar</h1>
+            <p class="hero-subtitle">
+                Visualize how {{ stats.full_name }}’s conversations shift across funding, D2C, market moves, and innovation. 
+                Explore the 3D topic surface, spot emerging momentum, and trace community tags.
+            </p>
+            <div class="hero-tags">
+                <span><i class="fas fa-cubes"></i> 3D surface</span>
+                <span><i class="fas fa-bullseye"></i> Topic hotspots</span>
+                <span><i class="fas fa-link"></i> Hashtag power</span>
+            </div>
+        </div>
+    </header>
+
+    <main class="container analytics-content">
+        <section class="card analytics-card">
+            <div class="card-header">
+                <h3><i class="fas fa-cubes"></i> Topic Momentum Surface</h3>
+                <span>3D heatmap of category mentions by month</span>
+            </div>
+            <div id="trendSurface" class="chart-canvas mega-chart"></div>
+        </section>
+
+        <section class="analytics-grid">
+            <div class="card analytics-card">
+                <div class="card-header">
+                    <h3><i class="fas fa-fire"></i> Hot Topics</h3>
+                    <span>Top hashtags fueling reach</span>
+                </div>
+                <ul class="tag-list" id="trendHashtags"></ul>
+            </div>
+            <div class="card analytics-card">
+                <div class="card-header">
+                    <h3><i class="fas fa-compass"></i> Navigation Tips</h3>
+                    <span>How to read the radar</span>
+                </div>
+                <ul class="insight-list">
+                    <li><i class="fas fa-caret-up"></i> Peaks = surge in discussion &amp; coverage.</li>
+                    <li><i class="fas fa-layer-group"></i> Layered ridges = multi-theme storytelling in the same month.</li>
+                    <li><i class="fas fa-random"></i> Flat zones highlight opportunities for new explorations.</li>
+                    <li><i class="fas fa-sync"></i> Drag to rotate • Scroll to zoom • Click labels to isolate.</li>
+                </ul>
+            </div>
+        </section>
+
+        <section class="cta-strip">
+            <div>
+                <h3>Blend with real-time discovery</h3>
+                <p>Jump back to AI discovery or the persona chat to activate these insights in conversations.</p>
+            </div>
+            <div class="cta-buttons">
+                <a class="btn-secondary" href="{{ url_for('sentiment') }}"><i class="fas fa-heartbeat"></i> Sentiment Lab</a>
+                <a class="btn-primary" href="{{ url_for('index') }}#discovery"><i class="fas fa-search"></i> AI Discovery</a>
+            </div>
+        </section>
+    </main>
+</body>
+</html>
+

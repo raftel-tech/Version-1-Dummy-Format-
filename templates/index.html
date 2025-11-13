@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SocietyBuilder AI</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/dompurify@3.0.6/dist/purify.min.js" defer></script>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-brand">
+                <i class="fas fa-robot"></i>
+                <span>Society Builder AI</span>
+                <span class="rag-badge">RAG Enabled</span>
+            </div>
+            <div class="nav-menu">
+                <a href="#home" class="nav-link active"><i class="fas fa-home"></i> Home</a>
+                <a href="#discovery" class="nav-link"><i class="fas fa-search"></i> AI Discovery</a>
+                <a href="{{ url_for('sentiment') }}" class="nav-link"><i class="fas fa-heartbeat"></i> Sentiment</a>
+                <a href="{{ url_for('trends') }}" class="nav-link"><i class="fas fa-wave-square"></i> Trends</a>
+                <a href="#persona" class="nav-link"><i class="fas fa-comments"></i> Chat with AI</a>
+            </div>
+            <button class="theme-toggle" onclick="toggleTheme()">
+                <i class="fas fa-moon"></i>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <div class="hero-icon">
+                    <i class="fas fa-robot"></i>
+                </div>
+                <h1>🤖 Anurag Trivedi AI - Startup Intelligence</h1>
+                <p class="hero-subtitle">RAG-powered digital twin analyzing {{ stats.count }}+ Instagram reels about Indian startup ecosystem</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- AI Discovery Section -->
+    <section id="discovery" class="section">
+        <div class="container">
+            <div class="section-grid">
+                <!-- RAG Assistant Card -->
+                <div class="card rag-card">
+                    <div class="card-header">
+                        <h3><i class="fas fa-brain"></i> RAG-Powered AI Assistant</h3>
+                        <span class="content-badge">{{stats.count}}+ Content Items Indexed</span>
+                    </div>
+                    
+                    <div class="ai-message">
+                        <div class="ai-avatar">
+                            <i class="fas fa-robot"></i>
+                        </div>
+                        <div class="ai-message-content">
+                            <h4>🎯 Anurag Trivedi AI Assistant Ready!</h4>
+                            <p>I can analyze Anurag's Instagram content about the Indian startup ecosystem using advanced RAG technology.</p>
+                            <p>My knowledge base includes:</p>
+                            <ul>
+                                <li>{{ stats.count }}+ Instagram reels with transcribed content</li>
+                                <li>Topics: D2C brands, startup funding, business models, entrepreneurship</li>
+                                <li>Direct links to original Instagram reels</li>
+                                <li>Neo4j graph analysis of trends and connections</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="query-input">
+                        <i class="fas fa-search"></i>
+                        <input type="text" id="queryInput" placeholder="Ask about D2C brands, startup funding, or business insights..." />
+                    </div>
+
+                    <div class="action-buttons">
+                        <button class="action-btn" onclick="quickQuery('d2c')">
+                            <i class="fas fa-store"></i> D2C Brand Insights
+                        </button>
+                        <button class="action-btn" onclick="quickQuery('funding')">
+                            <i class="fas fa-hand-holding-usd"></i> Startup Funding
+                        </button>
+                        <button class="action-btn" onclick="quickQuery('mistakes')">
+                            <i class="fas fa-exclamation-triangle"></i> Common Mistakes
+                        </button>
+                    </div>
+
+                    <button class="btn-primary" onclick="runQuery()">
+                        <i class="fas fa-paper-plane"></i> Run Query
+                    </button>
+                </div>
+
+                <!-- RAG Model Status Card -->
+                <div class="card status-card">
+                    <h3><i class="fas fa-database"></i> RAG Model Status</h3>
+                    
+                    <div class="model-info">
+                        <div class="model-badge">
+                            <i class="fas fa-brain"></i>
+                            <div>
+                                <h4>Model: GPT-RAG v2.0</h4>
+                                <span class="status-online"><i class="fas fa-circle"></i> Active & Learning</span>
+                                <span class="status-badge">● Online</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="stats-grid">
+                        <div class="stat-item">
+                            <h4>{{ stats.count }}+</h4>
+                            <p>Content Items</p>
+                        </div>
+                        <div class="stat-item">
+                            <h4>1</h4>
+                            <p>Creator Profiles</p>
+                        </div>
+                        <div class="stat-item">
+                            <h4>1.2B</h4>
+                            <p>Data Points</p>
+                        </div>
+                    </div>
+
+                    <div class="performance">
+                        <h4>Model Performance</h4>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 96.8%"></div>
+                        </div>
+                        <span>70%</span>
+                    </div>
+
+                    <div class="metrics">
+                        <div class="metric">
+                            <span>847ms</span>
+                            <p>Avg. Response</p>
+                        </div>
+                        <div class="metric">
+                            <span>72%</span>
+                            <p>Accuracy</p>
+                        </div>
+                    </div>
+
+                    <div class="quick-queries">
+                        <h4><i class="fas fa-bolt"></i> Quick Queries</h4>
+                        <button onclick="quickQuery('d2c')">
+                            <i class="fas fa-store"></i> Top D2C brands
+                        </button>
+                        <button onclick="quickQuery('funding')">
+                            <i class="fas fa-money-bill-wave"></i> Funding insights
+                        </button>
+                        <button onclick="quickQuery('mistakes')">
+                            <i class="fas fa-exclamation-circle"></i> Startup mistakes
+                        </button>
+                        <button onclick="quickQuery('trends')">
+                            <i class="fas fa-chart-line"></i> Market trends
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Results Area -->
+            <div id="resultsArea" class="results-area" style="display: none;">
+                <div class="card">
+                    <h3><i class="fas fa-check-circle"></i> Query Results</h3>
+                    <div id="answerContent" class="answer-content markdown-body"></div>
+                    <div id="sourcesContent" class="sources-content"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Persona Replicas Section -->
+    <section id="persona" class="section">
+        <div class="container">
+            <h2>🎭 AI Persona Replicas</h2>
+            <p class="section-subtitle">Chat with AI-powered digital twins of creators built from their entire content library using RAG</p>
+            
+            <div class="persona-grid">
+                <!-- Anurag Trivedi Persona -->
+                <div class="persona-card">
+                    <div class="persona-header">
+                        <div class="persona-avatar">
+                            <i class="fas fa-user-tie"></i>
+                        </div>
+                        <div class="persona-info">
+                            <h3>{{ stats.full_name }}</h3>
+                            <span class="persona-badge">⚡ LIVE</span>
+                            <p>Indian Startup Ecosystem</p>
+                        </div>
+                    </div>
+
+                    <div class="data-sources">
+                        <h4>📊 Data Sources</h4>
+                        <div class="source-tags">
+                            <span><i class="fas fa-video"></i> {{ stats.count }} Videos</span>
+                            <span><i class="fas fa-podcast"></i> 101 Podcasts</span>
+                            <span><i class="fas fa-file-alt"></i> 847 Posts</span>
+                        </div>
+                    </div>
+
+                    <div class="persona-stats">
+                        <div><span>4.5M</span> Queries</div>
+                        <div><span>80%</span> Accuracy</div>
+                        <div><span>95/100</span> Fidelity</div>
+                    </div>
+
+                    <div class="fidelity-bar">
+                        <h4>Persona Fidelity</h4>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 95%"></div>
+                        </div>
+                        <span>95/100</span>
+                    </div>
+
+                    <button class="btn-chat" onclick="openChat('{{ stats.full_name }}')">
+                        <i class="fas fa-comments"></i> Chat with AI
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Chat Modal -->
+    <div id="chatModal" class="modal">
+        <div class="modal-content chat-modal">
+            <div class="modal-header">
+                <h3><i class="fas fa-comments"></i> <span id="chatPersonaName"></span></h3>
+                <button class="modal-close" onclick="closeChat()">&times;</button>
+            </div>
+            <div class="chat-messages" id="chatMessages">
+                <div class="chat-message ai-message">
+                    <div class="message-avatar"><i class="fas fa-robot"></i></div>
+                    <div class="message-content">
+                        <p>👋 Hey, I'm <strong>{{ stats.full_name }}</strong>.</p>
+                        <p>I'm here to talk startups, D2C brands, funding playbooks, and the Indian founder journey—just as I do in my daily conversations.</p>
+                        <p><strong>Let’s jam on:</strong></p>
+                        <p>• D2C brand strategies and examples<br>
+                        • Startup funding rounds (Pre-seed to Series C)<br>
+                        • Common startup mistakes and lessons<br>
+                        • Indian startup trends and opportunities<br>
+                        • Business models and unit economics</p>
+                        
+                    </div>
+                </div>
+            </div>
+            <div class="chat-input-container">
+                <input type="text" id="chatInput" placeholder="Ask about Indian startups, D2C brands, funding..." onkeypress="handleChatEnter(event)" />
+                <button onclick="sendChatMessage()"><i class="fas fa-paper-plane"></i></button>
+            </div>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>
+

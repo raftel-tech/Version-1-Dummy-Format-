@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SocietyBuilder AI · Sentiment Lab</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="{{ url_for('static', filename='js/main.js') }}" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/echarts@5/dist/echarts.min.js" defer></script>
+    <script src="{{ url_for('static', filename='js/sentiment.js') }}" defer></script>
+</head>
+<body class="analytics-page">
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-brand">
+                <i class="fas fa-robot"></i>
+                <span>Society Builder AI</span>
+                <span class="rag-badge">Sentiment Lab</span>
+            </div>
+            <div class="nav-menu">
+                <a href="{{ url_for('index') }}" class="nav-link"><i class="fas fa-home"></i> Home</a>
+                <a href="{{ url_for('sentiment') }}" class="nav-link active"><i class="fas fa-heartbeat"></i> Sentiment</a>
+                <a href="{{ url_for('trends') }}" class="nav-link"><i class="fas fa-wave-square"></i> Trends</a>
+                <a href="{{ url_for('index') }}#persona" class="nav-link"><i class="fas fa-comments"></i> Chat</a>
+            </div>
+            <button class="theme-toggle" onclick="toggleTheme()">
+                <i class="fas fa-moon"></i>
+            </button>
+        </div>
+    </nav>
+
+    <header class="analytics-hero">
+        <div class="container">
+            <h1>💬 Emotional Pulseboard</h1>
+            <p class="hero-subtitle">
+                Decode the emotional tone powering {{ stats.full_name }}’s storytelling. Map optimism vs realism, 
+                audit monthly shifts, and surface most resonant takes.
+            </p>
+            <div class="hero-tags">
+                <span><i class="fas fa-smile"></i> Positive sparks</span>
+                <span><i class="fas fa-balance-scale"></i> Balanced POV</span>
+                <span><i class="fas fa-fire"></i> Critical watch</span>
+            </div>
+        </div>
+    </header>
+
+    <main class="container analytics-content sentiment-layout">
+        <section class="sentiment-panel card analytics-card">
+            <div class="card-header">
+                <h3><i class="fas fa-chart-pie"></i> Sentiment Mix</h3>
+                <span>Share of optimism, neutrality, and caution</span>
+            </div>
+            <div id="sentimentDonut" class="chart-canvas tall-chart"></div>
+        </section>
+
+        <section class="sentiment-panel card analytics-card">
+            <div class="card-header">
+                <h3><i class="fas fa-chart-line"></i> Monthly Moodline</h3>
+                <span>Average sentiment score per month (compound VADER)</span>
+            </div>
+            <div id="sentimentTimeline" class="chart-canvas tall-chart"></div>
+        </section>
+
+        <section class="sentiment-panel highlights card analytics-card">
+            <div class="card-header">
+                <h3><i class="fas fa-highlighter"></i> Emotional Highlights</h3>
+                <span>Standout takes shaping founder energy</span>
+            </div>
+            <div class="highlight-grid">
+                <div class="highlight-card positive" id="highlightPositive">
+                    <span class="highlight-tag"><i class="fas fa-arrow-up"></i> Peak Optimism</span>
+                    <p class="highlight-text">Loading...</p>
+                </div>
+                <div class="highlight-card negative" id="highlightNegative">
+                    <span class="highlight-tag"><i class="fas fa-arrow-down"></i> Critical Insight</span>
+                    <p class="highlight-text">Loading...</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="cta-strip">
+            <div>
+                <h3>Want to connect the dots?</h3>
+                <p>Head over to the trend radar and see how sentiment shifts align with topic breakouts.</p>
+            </div>
+            <div class="cta-buttons">
+                <a class="btn-secondary" href="{{ url_for('index') }}"><i class="fas fa-home"></i> Back to Home</a>
+                <a class="btn-primary" href="{{ url_for('trends') }}"><i class="fas fa-wave-square"></i> Trend Radar</a>
+            </div>
+        </section>
+    </main>
+</body>
+</html>
+
